@@ -54,7 +54,7 @@ def data():
     rows = list(candles.values())
     closes = [c["close"] for c in rows]
     extra = zip(ema(closes, 9), ema(closes, 21), rsi(closes))
-    rows = [dict(c, ema9=a, ema21=b, rsi=r) for c, (a, b, r) in zip(rows, extra)]
+    rows = [dict(c, time=c["time"] + 19800, ema9=a, ema21=b, rsi=r) for c, (a, b, r) in zip(rows, extra)]
     return {"candles": rows, "levels": value_area(profile)}
 
 

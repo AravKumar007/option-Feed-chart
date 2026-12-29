@@ -27,5 +27,5 @@ if __name__ == "__main__":
     for _, app, port in SCREENS:
         threading.Thread(target=uvicorn.run, args=(app,),
                          kwargs={"host": "127.0.0.1", "port": port}, daemon=True).start()
-    print("Open http://127.0.0.1:8080")
-    uvicorn.run(home, host="127.0.0.1", port=8080)
+    print("Open http://127.0.0.1:8075")
+    uvicorn.run(home, host="127.0.0.1", port=8070)
